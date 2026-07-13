@@ -88,19 +88,21 @@ function resizeFireworksCanvas() {
 }
 
 function createBurst(x, y, color) {
-  const particleCount = 64;
+  const particleCount = 86;
   for (let index = 0; index < particleCount; index += 1) {
     const angle = (Math.PI * 2 * index) / particleCount + Math.random() * 0.08;
-    const speed = 2.2 + Math.random() * 4.8;
+    const speed = 3.8 + Math.random() * 7.8;
     particles.push({
       x,
       y,
+      previousX: x,
+      previousY: y,
       color,
-      radius: 1.2 + Math.random() * 1.8,
+      radius: 1.5 + Math.random() * 2.3,
       velocityX: Math.cos(angle) * speed,
       velocityY: Math.sin(angle) * speed,
       alpha: 1,
-      decay: 0.012 + Math.random() * 0.01
+      decay: 0.008 + Math.random() * 0.009
     });
   }
 }
@@ -113,11 +115,22 @@ function drawFireworks() {
 
   particles = particles.filter((particle) => particle.alpha > 0.02);
   particles.forEach((particle) => {
-    particle.velocityX *= 0.985;
-    particle.velocityY = particle.velocityY * 0.985 + 0.045;
+    particle.previousX = particle.x;
+    particle.previousY = particle.y;
+    particle.velocityX *= 0.98;
+    particle.velocityY = particle.velocityY * 0.98 + 0.055;
     particle.x += particle.velocityX;
     particle.y += particle.velocityY;
     particle.alpha -= particle.decay;
+
+    fireworksContext.beginPath();
+    fireworksContext.moveTo(particle.previousX, particle.previousY);
+    fireworksContext.lineTo(particle.x, particle.y);
+    fireworksContext.strokeStyle = particle.color;
+    fireworksContext.lineWidth = particle.radius;
+    fireworksContext.lineCap = "round";
+    fireworksContext.globalAlpha = Math.max(particle.alpha * 0.82, 0);
+    fireworksContext.stroke();
 
     fireworksContext.beginPath();
     fireworksContext.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
@@ -149,11 +162,13 @@ function startFireworks() {
   const width = fireworksCanvas.clientWidth;
   const height = fireworksCanvas.clientHeight;
   const bursts = [
-    { delay: 0, x: width * 0.24, y: height * 0.3 },
-    { delay: 180, x: width * 0.76, y: height * 0.24 },
-    { delay: 380, x: width * 0.5, y: height * 0.4 },
-    { delay: 610, x: width * 0.18, y: height * 0.52 },
-    { delay: 760, x: width * 0.82, y: height * 0.48 }
+    { delay: 0, x: width * 0.2, y: height * 0.24 },
+    { delay: 140, x: width * 0.78, y: height * 0.2 },
+    { delay: 280, x: width * 0.48, y: height * 0.34 },
+    { delay: 420, x: width * 0.14, y: height * 0.52 },
+    { delay: 560, x: width * 0.86, y: height * 0.48 },
+    { delay: 700, x: width * 0.62, y: height * 0.16 },
+    { delay: 820, x: width * 0.36, y: height * 0.56 }
   ];
 
   bursts.forEach((burst, index) => {
@@ -168,7 +183,7 @@ function startFireworks() {
 function startCelebration() {
   const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   if (!reducedMotion) startFireworks();
-  complimentRevealTimer = window.setTimeout(showCompliment, reducedMotion ? 150 : 850);
+  complimentRevealTimer = window.setTimeout(showCompliment, reducedMotion ? 150 : 1000);
 }
 
 function startComplimentTimer() {
