@@ -2,7 +2,7 @@
 
 **Version 1** – eine kleine Progressive Web App, die das iPhone in einen freundlichen Kompliment-Spiegel verwandelt.
 
-Nach dem Öffnen zeigt die App die Selfie-Kamera spiegelverkehrt an. Nach drei Sekunden erscheint automatisch eines von 40 Komplimenten. Über „Noch eins“ kann jederzeit ein weiteres zufälliges Kompliment angezeigt werden.
+Nach dem Öffnen zeigt die App die Selfie-Kamera spiegelverkehrt an. Sobald die Kamera läuft, startet ein Drei-Sekunden-Timer. Danach erscheint automatisch eines von 40 Komplimenten.
 
 ## Auf dem iPhone ausprobieren
 

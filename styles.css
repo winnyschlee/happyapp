@@ -256,11 +256,6 @@ button {
   pointer-events: auto;
 }
 
-.compliment-card.is-changing .compliment {
-  opacity: 0;
-  transform: translateY(7px);
-}
-
 .compliment-label {
   display: flex;
   gap: 7px;
@@ -286,25 +281,6 @@ button {
   line-height: 1.05;
   letter-spacing: -0.045em;
   text-wrap: balance;
-  transition: opacity 180ms ease, transform 180ms ease;
-}
-
-.next-button {
-  display: flex;
-  gap: 9px;
-  align-items: center;
-  margin-top: 18px;
-  padding: 0;
-  color: rgba(32, 25, 27, 0.58);
-  background: transparent;
-  font-size: 0.83rem;
-  font-weight: 750;
-  cursor: pointer;
-}
-
-.next-button span {
-  color: var(--coral);
-  font-size: 1.05rem;
 }
 
 .privacy-note {

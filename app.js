@@ -48,13 +48,13 @@ const statusText = document.querySelector("#statusText");
 const permissionCard = document.querySelector("#permissionCard");
 const complimentCard = document.querySelector("#complimentCard");
 const complimentText = document.querySelector("#compliment");
-const nextButton = document.querySelector("#nextButton");
 const shareButton = document.querySelector("#shareButton");
 const toast = document.querySelector("#toast");
 
 let activeStream;
 let lastCompliment = -1;
 let toastTimer;
+let complimentTimer;
 
 function randomIndex() {
   if (compliments.length < 2) return 0;
@@ -68,20 +68,17 @@ function randomIndex() {
   return index;
 }
 
-function showCompliment({ animate = false } = {}) {
-  const update = () => {
-    lastCompliment = randomIndex();
-    complimentText.textContent = compliments[lastCompliment];
-    complimentCard.classList.add("is-visible");
-    complimentCard.classList.remove("is-changing");
-  };
+function showCompliment() {
+  lastCompliment = randomIndex();
+  complimentText.textContent = compliments[lastCompliment];
+  complimentCard.classList.add("is-visible");
+}
 
-  if (animate && complimentCard.classList.contains("is-visible")) {
-    complimentCard.classList.add("is-changing");
-    window.setTimeout(update, 190);
-  } else {
-    update();
-  }
+function startComplimentTimer() {
+  window.clearTimeout(complimentTimer);
+  complimentCard.classList.remove("is-visible");
+  complimentText.textContent = "";
+  complimentTimer = window.setTimeout(showCompliment, 3000);
 }
 
 function showToast(message) {
@@ -117,6 +114,7 @@ async function startCamera() {
     camera.classList.add("is-ready");
     cameraStatus.classList.add("is-ready");
     permissionCard.hidden = true;
+    startComplimentTimer();
   } catch (error) {
     const denied = error?.name === "NotAllowedError" || error?.name === "SecurityError";
     statusText.textContent = denied ? "Kamerazugriff erlauben" : "Kamera nicht erreichbar";
@@ -149,11 +147,9 @@ async function shareApp() {
 }
 
 cameraButton.addEventListener("click", startCamera);
-nextButton.addEventListener("click", () => showCompliment({ animate: true }));
 shareButton.addEventListener("click", shareApp);
 window.addEventListener("pagehide", () => activeStream?.getTracks().forEach((track) => track.stop()));
 
-window.setTimeout(showCompliment, 3000);
 startCamera();
 
 if ("serviceWorker" in navigator) {
