@@ -12,20 +12,15 @@
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
-    <link rel="stylesheet" href="styles.css?v=1.0.3" />
-    <script src="app.js?v=1.0.3" defer></script>
+    <link rel="stylesheet" href="styles.css?v=1.1.0" />
+    <script src="app.js?v=1.1.0" defer></script>
   </head>
   <body>
     <main class="mirror" id="mirror">
       <video id="camera" class="camera" autoplay muted playsinline aria-label="Selfie-Kamera"></video>
       <div class="ambient" aria-hidden="true"></div>
       <div class="shade" aria-hidden="true"></div>
-
-      <header class="topbar">
-        <a class="brand" href="./" aria-label="happyapp Startseite">
-          <span>happyapp</span>
-        </a>
-      </header>
+      <canvas class="fireworks" id="fireworks" aria-hidden="true"></canvas>
 
       <div class="camera-status" id="cameraStatus" role="status">
         <span class="status-dot" aria-hidden="true"></span>

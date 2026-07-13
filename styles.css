@@ -84,30 +84,9 @@ button {
   pointer-events: none;
 }
 
-.topbar {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  display: flex;
-  align-items: center;
-  padding: calc(env(safe-area-inset-top) + 16px) 20px 12px;
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  color: white;
-  font-size: 1.08rem;
-  font-weight: 750;
-  letter-spacing: -0.03em;
-  text-decoration: none;
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.32);
-}
-
 .camera-status {
   position: absolute;
-  top: calc(env(safe-area-inset-top) + 76px);
+  top: calc(env(safe-area-inset-top) + 20px);
   left: 50%;
   display: flex;
   gap: 8px;
@@ -128,6 +107,15 @@ button {
 
 .camera-status.is-ready {
   opacity: 0;
+  pointer-events: none;
+}
+
+.fireworks {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
 }
 
@@ -197,19 +185,15 @@ button {
 
 .compliment-card {
   position: absolute;
-  right: 16px;
-  bottom: calc(env(safe-area-inset-bottom) + 50px);
-  left: 16px;
-  padding: 24px 20px;
-  color: var(--ink);
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 26px;
-  background: rgba(255, 248, 242, 0.9);
-  box-shadow: 0 24px 80px rgba(20, 10, 13, 0.32);
+  z-index: 4;
+  right: 24px;
+  bottom: calc(env(safe-area-inset-bottom) + 76px);
+  left: 24px;
+  padding: 0;
+  color: white;
   opacity: 0;
-  transform: translateY(34px) scale(0.97);
-  transition: opacity 500ms ease, transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
-  backdrop-filter: blur(24px) saturate(150%);
+  transform: translateY(24px);
+  transition: opacity 600ms ease, transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
 
@@ -220,13 +204,14 @@ button {
 }
 
 .compliment {
-  min-height: 2.4em;
   margin: 0;
   font-family: Iowan Old Style, "Palatino Linotype", Palatino, Georgia, serif;
-  font-size: clamp(1.75rem, 7vw, 2.45rem);
-  font-weight: 600;
-  line-height: 1.05;
+  font-size: clamp(2.1rem, 9vw, 3.6rem);
+  font-weight: 650;
+  line-height: 1.03;
   letter-spacing: -0.045em;
+  text-align: center;
+  text-shadow: 0 3px 22px rgba(0, 0, 0, 0.72), 0 1px 3px rgba(0, 0, 0, 0.9);
   text-wrap: balance;
 }
 
@@ -238,11 +223,15 @@ a:focus-visible {
 
 @media (min-width: 700px) {
   .compliment-card {
-    right: 28px;
-    bottom: calc(env(safe-area-inset-bottom) + 58px);
+    right: 50%;
+    bottom: calc(env(safe-area-inset-bottom) + 90px);
     left: auto;
-    width: min(430px, calc(100vw - 56px));
-    padding: 26px;
+    width: min(680px, calc(100vw - 80px));
+    transform: translate(50%, 24px);
+  }
+
+  .compliment-card.is-visible {
+    transform: translate(50%, 0);
   }
 }
 

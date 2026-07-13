@@ -48,10 +48,18 @@ const statusText = document.querySelector("#statusText");
 const permissionCard = document.querySelector("#permissionCard");
 const complimentCard = document.querySelector("#complimentCard");
 const complimentText = document.querySelector("#compliment");
+const fireworksCanvas = document.querySelector("#fireworks");
+const fireworksContext = fireworksCanvas.getContext("2d");
 
 let activeStream;
 let lastCompliment = -1;
 let complimentTimer;
+let complimentRevealTimer;
+let animationFrame;
+let burstTimers = [];
+let particles = [];
+
+const fireworkColors = ["#ffffff", "#ffd166", "#ff7d6d", "#f7a8ff", "#8ee8ff"];
 
 function randomIndex() {
   if (compliments.length < 2) return 0;
@@ -71,11 +79,104 @@ function showCompliment() {
   complimentCard.classList.add("is-visible");
 }
 
+function resizeFireworksCanvas() {
+  const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+  const { width, height } = fireworksCanvas.getBoundingClientRect();
+  fireworksCanvas.width = Math.round(width * pixelRatio);
+  fireworksCanvas.height = Math.round(height * pixelRatio);
+  fireworksContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+}
+
+function createBurst(x, y, color) {
+  const particleCount = 64;
+  for (let index = 0; index < particleCount; index += 1) {
+    const angle = (Math.PI * 2 * index) / particleCount + Math.random() * 0.08;
+    const speed = 2.2 + Math.random() * 4.8;
+    particles.push({
+      x,
+      y,
+      color,
+      radius: 1.2 + Math.random() * 1.8,
+      velocityX: Math.cos(angle) * speed,
+      velocityY: Math.sin(angle) * speed,
+      alpha: 1,
+      decay: 0.012 + Math.random() * 0.01
+    });
+  }
+}
+
+function drawFireworks() {
+  const width = fireworksCanvas.clientWidth;
+  const height = fireworksCanvas.clientHeight;
+  fireworksContext.clearRect(0, 0, width, height);
+  fireworksContext.globalCompositeOperation = "lighter";
+
+  particles = particles.filter((particle) => particle.alpha > 0.02);
+  particles.forEach((particle) => {
+    particle.velocityX *= 0.985;
+    particle.velocityY = particle.velocityY * 0.985 + 0.045;
+    particle.x += particle.velocityX;
+    particle.y += particle.velocityY;
+    particle.alpha -= particle.decay;
+
+    fireworksContext.beginPath();
+    fireworksContext.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+    fireworksContext.fillStyle = particle.color;
+    fireworksContext.globalAlpha = Math.max(particle.alpha, 0);
+    fireworksContext.fill();
+  });
+
+  fireworksContext.globalAlpha = 1;
+  if (particles.length > 0) {
+    animationFrame = window.requestAnimationFrame(drawFireworks);
+  } else {
+    animationFrame = undefined;
+  }
+}
+
+function clearCelebration() {
+  window.clearTimeout(complimentRevealTimer);
+  burstTimers.forEach((timer) => window.clearTimeout(timer));
+  burstTimers = [];
+  particles = [];
+  window.cancelAnimationFrame(animationFrame);
+  animationFrame = undefined;
+  fireworksContext.clearRect(0, 0, fireworksCanvas.clientWidth, fireworksCanvas.clientHeight);
+}
+
+function startFireworks() {
+  resizeFireworksCanvas();
+  const width = fireworksCanvas.clientWidth;
+  const height = fireworksCanvas.clientHeight;
+  const bursts = [
+    { delay: 0, x: width * 0.24, y: height * 0.3 },
+    { delay: 180, x: width * 0.76, y: height * 0.24 },
+    { delay: 380, x: width * 0.5, y: height * 0.4 },
+    { delay: 610, x: width * 0.18, y: height * 0.52 },
+    { delay: 760, x: width * 0.82, y: height * 0.48 }
+  ];
+
+  bursts.forEach((burst, index) => {
+    const timer = window.setTimeout(() => {
+      createBurst(burst.x, burst.y, fireworkColors[index % fireworkColors.length]);
+      if (!animationFrame) animationFrame = window.requestAnimationFrame(drawFireworks);
+    }, burst.delay);
+    burstTimers.push(timer);
+  });
+}
+
+function startCelebration() {
+  const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  if (!reducedMotion) startFireworks();
+  complimentRevealTimer = window.setTimeout(showCompliment, reducedMotion ? 150 : 850);
+}
+
 function startComplimentTimer() {
   window.clearTimeout(complimentTimer);
+  clearCelebration();
   complimentCard.classList.remove("is-visible");
   complimentText.textContent = "";
-  complimentTimer = window.setTimeout(showCompliment, 3000);
+  complimentTimer = window.setTimeout(startCelebration, 3000);
 }
 
 async function startCamera() {
@@ -118,7 +219,11 @@ async function startCamera() {
 }
 
 cameraButton.addEventListener("click", startCamera);
-window.addEventListener("pagehide", () => activeStream?.getTracks().forEach((track) => track.stop()));
+window.addEventListener("resize", resizeFireworksCanvas);
+window.addEventListener("pagehide", () => {
+  activeStream?.getTracks().forEach((track) => track.stop());
+  clearCelebration();
+});
 
 startCamera();
 

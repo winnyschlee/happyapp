@@ -1,9 +1,9 @@
-const CACHE_NAME = "happyapp-v1-3";
+const CACHE_NAME = "happyapp-v1-4";
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./styles.css?v=1.0.3",
-  "./app.js?v=1.0.3",
+  "./styles.css?v=1.1.0",
+  "./app.js?v=1.1.0",
   "./manifest.webmanifest",
   "./icons/icon.svg",
   "./icons/icon-192.png",
