@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#151112" />
+    <meta name="description" content="Dein kleiner Spiegel, der dir sagt, wie gut du heute aussiehst." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="happyapp" />
+    <title>happyapp – dein Kompliment-Spiegel</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="mirror" id="mirror">
+      <video id="camera" class="camera" autoplay muted playsinline aria-label="Selfie-Kamera"></video>
+      <div class="ambient" aria-hidden="true"></div>
+      <div class="shade" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="happyapp Startseite">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span>happyapp</span>
+        </a>
+        <button class="icon-button" id="shareButton" type="button" aria-label="happyapp teilen">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12m0-12 4 4m-4-4L8 7M5 13v6h14v-6" />
+          </svg>
+        </button>
+      </header>
+
+      <div class="camera-status" id="cameraStatus" role="status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="statusText">Spiegel wird vorbereitet …</span>
+      </div>
+
+      <section class="permission-card" id="permissionCard" hidden>
+        <span class="permission-icon" aria-hidden="true">◉</span>
+        <h1>Dein Spiegel wartet</h1>
+        <p>Erlaube die Selfie-Kamera, damit du dich sehen kannst. Dein Bild bleibt immer auf deinem Gerät.</p>
+        <button class="primary-button" id="cameraButton" type="button">Kamera aktivieren</button>
+      </section>
+
+      <section class="compliment-card" id="complimentCard" aria-live="polite" aria-atomic="true">
+        <div class="compliment-label"><span aria-hidden="true">♥</span> Nur für dich</div>
+        <p class="compliment" id="compliment"></p>
+        <button class="next-button" id="nextButton" type="button">
+          Noch eins
+          <span aria-hidden="true">→</span>
+        </button>
+      </section>
+
+      <p class="privacy-note">Keine Aufnahme · nichts wird gespeichert <span aria-hidden="true">·</span> v1</p>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+  </body>
+</html>
