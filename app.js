@@ -48,12 +48,9 @@ const statusText = document.querySelector("#statusText");
 const permissionCard = document.querySelector("#permissionCard");
 const complimentCard = document.querySelector("#complimentCard");
 const complimentText = document.querySelector("#compliment");
-const shareButton = document.querySelector("#shareButton");
-const toast = document.querySelector("#toast");
 
 let activeStream;
 let lastCompliment = -1;
-let toastTimer;
 let complimentTimer;
 
 function randomIndex() {
@@ -79,13 +76,6 @@ function startComplimentTimer() {
   complimentCard.classList.remove("is-visible");
   complimentText.textContent = "";
   complimentTimer = window.setTimeout(showCompliment, 3000);
-}
-
-function showToast(message) {
-  window.clearTimeout(toastTimer);
-  toast.textContent = message;
-  toast.classList.add("is-visible");
-  toastTimer = window.setTimeout(() => toast.classList.remove("is-visible"), 2600);
 }
 
 async function startCamera() {
@@ -127,27 +117,7 @@ async function startCamera() {
   }
 }
 
-async function shareApp() {
-  const shareData = {
-    title: "happyapp",
-    text: "Ein kleiner Spiegel mit einem Kompliment für dich 💛",
-    url: window.location.href
-  };
-
-  try {
-    if (navigator.share) {
-      await navigator.share(shareData);
-    } else {
-      await navigator.clipboard.writeText(window.location.href);
-      showToast("Link kopiert");
-    }
-  } catch (error) {
-    if (error?.name !== "AbortError") showToast("Teilen war gerade nicht möglich");
-  }
-}
-
 cameraButton.addEventListener("click", startCamera);
-shareButton.addEventListener("click", shareApp);
 window.addEventListener("pagehide", () => activeStream?.getTracks().forEach((track) => track.stop()));
 
 startCamera();
